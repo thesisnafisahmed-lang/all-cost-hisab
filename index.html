@@ -69,7 +69,7 @@ header h1{flex:1 1 auto}#dueh{margin-top:14px;color:var(--mut)}.due{margin-top:6
 .step button{padding:0;font-size:22px;background:var(--bg)}
 .dayn{display:flex;justify-content:space-between;align-items:center;gap:8px}.dayn button{width:52px;font-size:22px}.mid{text-align:center}.full{width:100%}
 @media(max-width:620px){.steps{grid-template-columns:1fr}.step{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 14px;font-size:18px}.step div{margin:0;grid-template-columns:54px 56px 54px}.step button{min-height:50px}}
-@media(min-width:621px){.grid th:first-child{white-space:nowrap;padding-right:12px}}.ml.out{background:var(--hi);font-weight:600}.step .ml.out{font-size:17px;background:none;color:#7a5600}.outs{display:flex;gap:6px;justify-content:center;margin-top:8px}.step .outs button{font-size:15px;min-height:44px;flex:1;padding:0 6px;font-weight:500}.outs [aria-pressed=true]{background:var(--hi)!important;border-color:#d9b650}
+@media(min-width:621px){.grid th:first-child{white-space:nowrap;padding-right:12px}}.ml.out{background:var(--hi);font-weight:600}.step .ml.out{font-size:17px;background:none;color:#7a5600}.outs{display:flex;gap:6px;justify-content:center;margin-top:8px}.step .outs button{font-size:15px;min-height:44px;flex:1;padding:0 6px;font-weight:500}.outs [aria-pressed=true],.dayoff[aria-pressed=true]{background:var(--hi)!important;border-color:#d9b650}
 .rule th,.rule td{padding-inline:4px}.rule .last>*{background:var(--hi);font-weight:700}
 @media(max-width:620px){.step{flex-wrap:wrap}.step .outs{width:100%;margin-top:8px}.step .outs button{min-height:44px}.grid input{font-size:16px}}
 details{border:1px solid var(--line);border-radius:10px;padding-inline:14px}details[open]{padding-bottom:14px}.bill details{border:0;padding:0}.bill summary{color:var(--mut);font-weight:500}details .mut{margin-bottom:10px}
@@ -109,7 +109,7 @@ const W={
 t_meal:['Meals','মিল'],t_bazar:['Bazar','বাজার'],t_bill:['Bills','বিল'],t_hisab:['Result','হিসাব'],
 duehead:['Each person pays this month','এই মাসে কে কত দিবে'],back:['gets back','ফেরত পাবে'],permeal:['Cost per meal','প্রতি মিলের খরচ'],totmeal:['Total meals','মোট মিল'],
 prevm:['Previous month','আগের মাস'],nextm:['Next month','পরের মাস'],prevday:['Previous day','আগের দিন'],nextday:['Next day','পরের দিন'],today:['Today','আজ'],
-mealhelp:['Tap + for each meal, or choose off or home. It saves by itself.','প্রতিটি মিলের জন্য + চাপুন, অথবা অফ বা বাড়ি বাছুন। নিজে নিজেই সেভ হবে।'],same:['Same as the day before','আগের দিনের মতো বসান'],
+mealhelp:['Tap + for each meal. Choose home if someone is away. It saves by itself.','প্রতিটি মিলের জন্য + চাপুন। কেউ বাড়ি গেলে বাড়ি চাপুন। নিজে নিজেই সেভ হবে।'],same:['Same as the day before','আগের দিনের মতো বসান'],
 whole:['Whole month: write a number, off or home','পুরো মাস: সংখ্যা, অফ বা বাড়ি লিখুন'],miss:['{0} days empty','{0} দিন খালি'],date:['Date','তারিখ'],total:['Total','মোট'],pen:['Penalty meals','জরিমানা মিল'],
 onlytot:['Enter only the month total','শুধু মাসের মোট লিখুন'],onlymeal:['Use this if you did not enter meals day by day. It is added to the daily meals, so do not enter the same meal twice.','প্রতিদিনের মিল না লিখলে এখানে লিখুন। এটা প্রতিদিনের মিলের সাথে যোগ হয়, তাই একই মিল দুইবার লিখবেন না।'],
 onlybazar:['This is added to the bazar list above, so do not enter the same bazar twice.','এটা উপরের বাজারের তালিকার সাথে যোগ হয়, তাই একই বাজার দুইবার লিখবেন না।'],
@@ -121,8 +121,8 @@ adjt:['Paid early or owed','আগে দেওয়া বা পাওনা'
 resof:['{0} result','{0} এর হিসাব'],pdf:['Download PDF','PDF ডাউনলোড করুন'],m_pdf:['PDF saved.','PDF সেভ হয়েছে।'],m_nopdf:['Could not make the PDF. Try again.','PDF তৈরি করা যায়নি। আবার চেষ্টা করুন।'],m_pdfhost:['This app cannot save files. Open the page in a browser.','এই অ্যাপে ফাইল সেভ হয় না। ব্রাউজারে পেজটি খুলুন।'],finrow:['To pay','দিতে হবে'],pays:['to pay','দিতে হবে'],getsback:['gets back','ফেরত পাবে'],food:['Food, {0} meals','খাবার, {0} মিল'],didbazar:['Bazar already bought','নিজে বাজার করেছে'],copymsg:['Copy message for the group','গ্রুপে পাঠানোর মেসেজ কপি করুন'],
 full:['Full table, like the Excel sheet','পুরো টেবিল, Excel এর মতো'],meals:['Meals','মিল'],bazarcost:['Bazar cost','বাজার খরচ'],mealcost:['Meal cost','মিল খরচ'],gain:['Gain or loss','লাভ বা ক্ষতি'],billtot:['Bill total','মোট বিল'],
 formula:['Cost per meal = bazar {0} ÷ {1} meals = {2}. Taka in the table is rounded.','প্রতি মিলের খরচ = বাজার {0} ÷ {1} মিল = {2}। টেবিলে টাকা পূর্ণ সংখ্যায় দেখানো।'],note:['Note for this month','এই মাসের নোট'],noteph:['Meter reading, units, or anything else','মিটার রিডিং, ইউনিট বা অন্য কিছু'],
-off:['off','অফ'],home:['home','বাড়ি'],rule:['60% meal rule','৬০% মিলের নিয়ম'],rulehelp:['Days marked off or home are left out. The rest count as 2 meals a day, and everyone must eat at least 60% of that. Blank days count as 0 meals.','অফ বা বাড়ি লেখা দিন বাদ যায়। বাকি দিনে ২ বেলা করে ধরা হয়, তার অন্তত ৬০% খেতে হবে। খালি দিন ০ মিল ধরা হয়।'],
-r_days:['Days counted','যত দিন ধরা হলো'],r_out:['Off or home days','অফ বা বাড়ির দিন'],r_all:['Days × 2 meals','দিন × ২ বেলা'],r_need:['Needed (60%)','লাগবে (৬০%)'],r_ate:['Meals eaten','খেয়েছে'],r_left:['Still needed','আরও লাগবে'],r_pen:['Penalty added','জরিমানা যোগ'],r_later:['The month is not over, so no penalty is added yet.','মাস এখনো শেষ হয়নি, তাই জরিমানা এখনো যোগ হয়নি।'],r_base:['This month uses only the month total, so the 60% rule cannot run. Enter the penalty by hand below.','এই মাসে শুধু মোট মিল লেখা, তাই ৬০% নিয়ম চলবে না। নিচে জরিমানা নিজে লিখুন।'],
+off:['off','অফ'],home:['home','বাড়ি'],rule:['60% meal rule','৬০% মিলের নিয়ম'],rulehelp:['Off means nobody cooked, so the day is left out for everyone. Home leaves the day out for that person only. The other days count as 2 meals, and each person must eat at least 60% of that. Blank days count as 0 meals.','অফ মানে সেদিন রান্না হয়নি, তাই সবার দিনটি বাদ যায়। বাড়ি লিখলে শুধু তার দিনটি বাদ যায়। বাকি দিনে ২ বেলা করে ধরা হয়, তার অন্তত ৬০% খেতে হবে। খালি দিন ০ মিল ধরা হয়।'],
+r_days:['Days counted','যত দিন ধরা হলো'],r_off:['Off days (no cooking)','অফ দিন (রান্না হয়নি)'],r_home:['Home days','বাড়ির দিন'],dayoff:['Day off: no cooking this day','এই দিন অফ: রান্না হয়নি'],isoff:['Off for everyone. Tap to remove','সবার জন্য অফ। বাদ দিতে চাপুন'],m_off:['This day is off for everyone.','এই দিন সবার জন্য অফ।'],r_all:['Days × 2 meals','দিন × ২ বেলা'],r_need:['Needed (60%)','লাগবে (৬০%)'],r_ate:['Meals eaten','খেয়েছে'],r_left:['Still needed','আরও লাগবে'],r_pen:['Penalty added','জরিমানা যোগ'],r_later:['The month is not over, so no penalty is added yet.','মাস এখনো শেষ হয়নি, তাই জরিমানা এখনো যোগ হয়নি।'],r_base:['This month uses only the month total, so the 60% rule cannot run. Enter the penalty by hand below.','এই মাসে শুধু মোট মিল লেখা, তাই ৬০% নিয়ম চলবে না। নিচে জরিমানা নিজে লিখুন।'],
 penset:['Change a penalty by hand','জরিমানা নিজে বদলান'],penhelp:['Leave empty to use the 60% rule. A number here replaces it.','খালি রাখলে ৬০% নিয়মে হবে। এখানে সংখ্যা লিখলে সেটাই ধরা হবে।'],auto:['auto','অটো'],incpen:['{0} penalty included','{0} জরিমানা সহ'],m_meal:['Write a number, off, or home.','সংখ্যা, অফ অথবা বাড়ি লিখুন।'],undo:['Undo','ফিরিয়ে আনুন'],e_perm:['Not saved: you do not have permission to edit.','সেভ হয়নি: আপনার লেখার অনুমতি নেই।'],e_full:['Not saved: storage is full.','সেভ হয়নি: জায়গা শেষ।'],e_net:['Not saved. Check your internet and try again.','সেভ হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।'],
 m_noprev:['No meals were entered for the day before.','আগের দিনের মিল লেখা নেই।'],m_bdel:['Bazar deleted.','বাজার মোছা হয়েছে।'],m_billdel:['Bill deleted.','বিল মোছা হয়েছে।'],m_adel:['Deleted.','মোছা হয়েছে।'],m_copyb:['Copied. Now change the bills that are different.','কপি হয়েছে। যে বিল বদলেছে সেটা ঠিক করে নিন।'],m_copied:['Copied. Paste it in your group.','কপি হয়েছে। গ্রুপে পেস্ট করুন।'],m_nocopy:['Could not copy.','কপি করা যায়নি।'],m_num:['Enter a valid number.','ঠিক সংখ্যা লিখুন।'],m_badd:['Bazar added.','বাজার যোগ হয়েছে।'],m_aadd:['Added.','যোগ হয়েছে।'],
 loading:['Loading…','লোড হচ্ছে…'],dead:['Cannot reach the saved data. Please open the page again.','ডেটা পাওয়া যাচ্ছে না। পেজটি আবার খুলুন।'],slow:['Loading is taking long. Check your internet.','লোড হতে দেরি হচ্ছে। ইন্টারনেট দেখুন।'],signin:['Could not open the database. Check your internet and the settings in config.js.','ডেটাবেস খোলা যায়নি। ইন্টারনেট ও config.js এর সেটিং দেখুন।'],ro:['You can only view. Ask the owner for Editor access to make changes.','আপনি শুধু দেখতে পারবেন। লিখতে হলে মালিকের কাছ থেকে Editor access নিন।'],
@@ -152,6 +152,10 @@ const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const OUT={off:'off','অফ':'off',home:'home','হোম':'home','বাড়ি':'home','বাড়ী':'home'};
 const readMeal=t=>{t=String(t).trim().toLowerCase().normalize('NFC');if(!t)return null;for(const k in OUT)if(k.normalize('NFC')===t)return OUT[k];
   const n=t.replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c));return /^\d+(\.\d+)?$/.test(n)?Number(n):undefined};
+// 'off' = nobody cooked that day, so it covers everyone; it is kept beside the cells, so numbers come back if off is removed
+const offKeys=d=>['house',...P.map(([p])=>p)].filter(p=>mealOf(d,p)==='off');
+const cell=(d,p)=>offKeys(d).length?'off':mealOf(d,p);
+const setCell=(d,p,v)=>{if(v==='off'){setMeal(d,'house','off');return}offKeys(d).forEach(q=>setMeal(d,q,null));if(p)setMeal(d,p,v)};
 const isOut=v=>v==='off'||v==='home',showMeal=v=>isOut(v)?T(v):v;
 const PER_DAY=2,MIN=.6;
 let db=null,month=today().slice(0,7),tab='meal',day=today(),months={},meals={},bazar=[],local={},timers={},unsub=[],ready={},dead=false,slow=0;
@@ -162,9 +166,11 @@ const live=o=>Object.entries(o||{}).filter(([,b])=>b&&!b.off).sort((a,b)=>num(a[
 const mealOf=(d,p)=>{const k=d+'_'+p;return k in local?local[k]:meals[k]??null};
 function calc(){
   const M=months[month]||{},r={meal:{},pen:{},tot:{},baz:{},cost:{},gain:{},bill:{},adj:{},fin:{}};
-  const N=days(month);let any=false;r.out={};r.need={};r.rule={};
-  for(const [p] of P){let n=num(M.baseMeals?.[p]);r.out[p]=0;
-    for(let i=1;i<=N;i++){const v=mealOf(month+'-'+pad(i),p);if(v!==null)any=true;if(isOut(v))r.out[p]++;else n+=num(v)}
+  const N=days(month);let any=false;r.off=0;r.home={};r.out={};r.need={};r.rule={};
+  for(let i=1;i<=N;i++)if(offKeys(month+'-'+pad(i)).length)r.off++;
+  for(const [p] of P){let n=num(M.baseMeals?.[p]);r.home[p]=0;
+    for(let i=1;i<=N;i++){const v=cell(month+'-'+pad(i),p);if(v!==null)any=true;if(v==='home')r.home[p]++;else n+=num(v)}
+    r.out[p]=r.off+r.home[p];
     r.meal[p]=n;r.need[p]=Math.round((N-r.out[p])*PER_DAY*MIN)}
   r.base=sum(M.baseMeals)>0;r.over=today()>=month+'-'+N;r.auto=any&&!r.base;
   for(const [p] of P){
@@ -205,17 +211,18 @@ const four=(o,ch,lab,x='')=>`<div class="four">${P.map(([p])=>`<label>${nm(p)}${
 const V={
 meal(r,M){
   const N=days(month),t=today(),has=sum(M.baseMeals)>0;let miss=0,rows='';
-  for(let i=1;i<=N;i++){const d=month+'-'+pad(i),v=P.map(([p])=>mealOf(d,p)),any=v.some(x=>x!==null);if(d<=t&&!any)miss++;
+  for(let i=1;i<=N;i++){const d=month+'-'+pad(i),v=P.map(([p])=>cell(d,p)),any=v.some(x=>x!==null);if(d<=t&&!any)miss++;
     rows+=`<tr class="${d===t?'now':''}"><th scope="row">${dg(i)} <span class="mut">${wd(d)}</span></th>${P.map(([p],j)=>`<td>${minp('g-'+d+'-'+p,v[j],'meal|'+d+'|'+p,nm(p)+' '+d)}</td>`).join('')}<td>${any?f2(v.reduce((a,x)=>a+num(x),0)):''}</td></tr>`}
   const i=+day.slice(8);
   return `<section><div class="dayn"><button data-act="day|-1" aria-label="${T('prevday')}" ${i<2?'disabled':''}>‹</button><h2>${day===t?T('today')+', ':''}${dg(i)} ${MNS()[+month.slice(5)-1]}</h2><button data-act="day|1" aria-label="${T('nextday')}" ${i>=N?'disabled':''}>›</button></div>
   <p class="mut mid">${T('mealhelp')}</p>
-  <div class="four steps">${P.map(([p])=>`<div class="step"><b>${nm(p)}</b><div><button data-act="inc|${p}|-1" aria-label="${nm(p)} −1">−</button>${minp('s-'+p,mealOf(day,p),'day|'+p,nm(p))}<button data-act="inc|${p}|1" aria-label="${nm(p)} +1">+</button></div><span class="outs">${['off','home'].map(k=>`<button data-act="out|${p}|${k}" aria-pressed="${mealOf(day,p)===k}" aria-label="${nm(p)} ${T(k)}">${T(k)}</button>`).join('')}</span></div>`).join('')}</div>
+  <div class="four steps">${P.map(([p])=>`<div class="step"><b>${nm(p)}</b><div><button data-act="inc|${p}|-1" aria-label="${nm(p)} −1">−</button>${minp('s-'+p,cell(day,p),'day|'+p,nm(p))}<button data-act="inc|${p}|1" aria-label="${nm(p)} +1">+</button></div><span class="outs"><button data-act="home|${p}" aria-pressed="${cell(day,p)==='home'}" aria-label="${nm(p)} ${T('home')}">${T('home')}</button></span></div>`).join('')}</div>
+  <button class="full dayoff" data-act="off" aria-pressed="${offKeys(day).length>0}">${T(offKeys(day).length?'isoff':'dayoff')}</button>
   ${i>1?`<button class="full" data-act="same">${T('same')}</button>`:''}</section>
   <section><details open><summary>${T('whole')}${miss&&!has?` <span class="bad">(${T('miss',dg(miss))})</span>`:''}</summary>
   <table class="grid"><thead><tr><th>${T('date')}</th>${P.map(([p])=>`<th>${nm(p)}</th>`).join('')}<th>${T('total')}</th></tr></thead><tbody>${rows}</tbody></table></details>
   <h3>${T('rule')}</h3><p class="mut">${T(r.base?'r_base':'rulehelp')}</p>
-  ${r.auto?`<table class="rule"><thead><tr><th></th>${P.map(([p])=>`<th>${nm(p)}</th>`).join('')}</tr></thead><tbody>${[['r_out',p=>r.out[p]],['r_days',p=>N-r.out[p]],['r_all',p=>(N-r.out[p])*PER_DAY],['r_need',p=>r.need[p]],['r_ate',p=>r.meal[p]]].map(([k,f])=>`<tr><th scope="row">${T(k)}</th>${P.map(([p])=>`<td>${f2(f(p))}</td>`).join('')}</tr>`).join('')}<tr class="last"><th scope="row">${T(r.over?'r_pen':'r_left')}</th>${P.map(([p])=>`<td>${f2(r.over?r.pen[p]:r.rule[p])}</td>`).join('')}</tr></tbody></table>${r.over?'':`<p class="mut">${T('r_later')}</p>`}`:''}
+  ${r.auto?`<table class="rule"><thead><tr><th></th>${P.map(([p])=>`<th>${nm(p)}</th>`).join('')}</tr></thead><tbody>${[['r_off',()=>r.off],['r_home',p=>r.home[p]],['r_days',p=>N-r.out[p]],['r_all',p=>(N-r.out[p])*PER_DAY],['r_need',p=>r.need[p]],['r_ate',p=>r.meal[p]]].map(([k,f])=>`<tr><th scope="row">${T(k)}</th>${P.map(([p])=>`<td>${f2(f(p))}</td>`).join('')}</tr>`).join('')}<tr class="last"><th scope="row">${T(r.over?'r_pen':'r_left')}</th>${P.map(([p])=>`<td>${f2(r.over?r.pen[p]:r.rule[p])}</td>`).join('')}</tr></tbody></table>${r.over?'':`<p class="mut">${T('r_later')}</p>`}`:''}
   <details ${r.base?'open':''}><summary>${T('penset')}</summary><p class="mut">${T('penhelp')}</p>${four(M.pen,'pen',T('pen'),`placeholder="${T('auto')}" min="0"`)}</details>
   <details ${has?'open':''}><summary>${T('onlytot')}</summary><p class="mut">${T('onlymeal')}</p>${four(M.baseMeals,'baseMeals',T('totmeal'))}</details></section>`},
 bazar(r,M){
@@ -331,9 +338,10 @@ const ACT={
   tab(k){tab=k;render()},
   lang(){lang=lang==='bn'?'en':'bn';try{localStorage.setItem('lang',lang)}catch{}$('toast').hidden=true;note();render()},
   day(k){const i=+day.slice(8)+ +k;if(i>=1&&i<=days(month)){day=month+'-'+pad(i);render()}},
-  inc(p,k){setMeal(day,p,num(mealOf(day,p))+ +k)},
-  out(p,k){setMeal(day,p,mealOf(day,p)===k?null:k)},
-  same(){const y=month+'-'+pad(+day.slice(8)-1);if(P.every(([p])=>mealOf(y,p)===null))return toast(T('m_noprev'));P.forEach(([p])=>setMeal(day,p,mealOf(y,p)))},
+  inc(p,k){setCell(day,p,Math.max(0,num(cell(day,p))+ +k))},
+  home(p){setCell(day,p,cell(day,p)==='home'?null:'home')},
+  off(){if(offKeys(day).length)setCell(day);else{setCell(day,null,'off');toast(T('m_off'))}},
+  same(){const y=month+'-'+pad(+day.slice(8)-1);if(P.every(([p])=>cell(y,p)===null))return toast(T('m_noprev'));if(offKeys(y).length)setCell(day,null,'off');else P.forEach(([p])=>setCell(day,p,mealOf(y,p)))},
   bdel(id){const b=bazar.find(x=>x.id===id),ref=db.doc('m/'+month+'/bazar/'+id);if(!b)return;const {id:_,...d}=b;quiet(save(()=>ref.delete()).then(()=>toast(T('m_bdel'),()=>quiet(save(()=>ref.set(d))))))},
   billdel(k){const m=month;quiet(patch({bills:{[k]:{off:true}}},m).then(()=>toast(T('m_billdel'),()=>quiet(patch({bills:{[k]:{off:false}}},m)))))},
   adel(k){const m=month;quiet(patch({adj:{[k]:{off:true}}},m).then(()=>toast(T('m_adel'),()=>quiet(patch({adj:{[k]:{off:false}}},m)))))},
@@ -349,7 +357,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 document.addEventListener('change',e=>{const el=e.target;if(!el.dataset.ch)return;const [k,a,b]=el.dataset.ch.split('|'),blank=el.value==='',n=num(el.value),M=months[month]||{};
   if(el.type==='number'&&!el.validity.valid){toast(T('m_num'));el.value=el.defaultValue;return}
   if(k==='meal'||k==='day'){const v=readMeal(el.value);if(v===undefined){toast(T('m_meal'));el.value=el.defaultValue;return}
-    el.value=v===null?'':showMeal(v);k==='meal'?setMeal(a,b,v):setMeal(day,a,v)}
+    el.value=v===null?'':showMeal(v);if(v==='off')toast(T('m_off'));k==='meal'?setCell(a,b,v):setCell(day,a,v)}
   else if(k==='pen')quiet(patch({pen:{[a]:blank?null:n}}));
   else if(k==='baseMeals'||k==='baseBazar')quiet(patch({[k]:{[a]:n}}));
   else if(k==='bamt'){const m=month;quiet(save(()=>db.doc('m/'+m+'/bazar/'+a).update({amt:n})))}

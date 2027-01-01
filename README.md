@@ -6,7 +6,7 @@ Site: https://thesisnafisahmed-lang.github.io/all-cost-hisab/
 
 ## 60% meal rule
 
-Meal er ghore number, `off` ba `home` lekha jay. Off/home er din oi jon er mash theke bad. Baki din x 2 bela er 60% er kom khele jotota kom, totota penalty meal hishebe jog hoy (mash er sesh din theke).
+Meal er ghore number, `off` ba `home` lekha jay. `off` mane oi din ranna hoyni, tai din ta sobar mash theke bad. `home` sudhu oi jon er mash theke bad. Baki din x 2 bela er 60% er kom khele jotota kom, totota penalty meal hishebe jog hoy (mash er sesh din theke).
 
 ## Online database
 
