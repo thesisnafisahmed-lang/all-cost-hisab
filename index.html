@@ -117,7 +117,7 @@ addbazar:['Add bazar','বাজার যোগ করুন'],who:['Who bought
 bazarlist:['Bazar this month','এই মাসের বাজার'],del:['Delete','মুছুন'],nobazar:['No bazar added yet this month.','এই মাসে এখনো কোনো বাজার লেখা হয়নি।'],bazaronlytot:['Only the month total is entered for this month.','এই মাসে শুধু মোট বাজার লেখা আছে।'],
 bills:['Rent and bills','ভাড়া ও বিল'],copyb:['Update from {0}','{0} থেকে আপডেট করুন'],copyhelp:['Brings in the rent and bills of that month. Then change only what is different.','ওই মাসের ভাড়া ও বিল চলে আসবে। তারপর শুধু যেটা আলাদা সেটা বদলান।'],
 each:['{0} each','প্রত্যেকে {0}'],change:['Edit this bill','এই বিল বদলান'],billname:['Bill name','বিলের নাম'],equal:['Split equally between everyone','সবার মধ্যে সমান ভাগ'],delbill:['Delete bill','বিল মুছুন'],newbill:['New bill','নতুন বিল'],
-adjt:['Paid early or owed','আগে দেওয়া বা পাওনা'],adjhelp:['If someone already paid some money, or owes extra, add it here.','কেউ আগে টাকা দিয়ে থাকলে, বা তার কাছে বাড়তি পাওনা থাকলে এখানে লিখুন।'],whose:['Who?','কার?'],effect:['What changes?','কী হবে?'],less:['Pays less (−)','কম দিবে (−)'],more:['Pays more (+)','বেশি দিবে (+)'],why:['Why?','কেন?'],fromexcel:['From the Excel formula','Excel এর সূত্র থেকে'],
+adjt:['Paid early or owed','আগে দেওয়া বা পাওনা'],adjhelp:['If someone already paid some money, or owes extra, add it here.','কেউ আগে টাকা দিয়ে থাকলে, বা তার কাছে বাড়তি পাওনা থাকলে এখানে লিখুন।'],whose:['Who?','কার?'],effect:['What changes?','কী হবে?'],less:['Pays less (−)','কম দিবে (−)'],more:['Pays more (+)','বেশি দিবে (+)'],why:['Why?','কেন?'],noreason:['No reason written','কারণ লেখা নেই'],fromexcel:['From the Excel formula','Excel এর সূত্র থেকে'],
 resof:['{0} result','{0} এর হিসাব'],pdf:['Download PDF','PDF ডাউনলোড করুন'],m_pdf:['PDF saved.','PDF সেভ হয়েছে।'],m_nopdf:['Could not make the PDF. Try again.','PDF তৈরি করা যায়নি। আবার চেষ্টা করুন।'],m_pdfhost:['This app cannot save files. Open the page in a browser.','এই অ্যাপে ফাইল সেভ হয় না। ব্রাউজারে পেজটি খুলুন।'],finrow:['To pay','দিতে হবে'],pays:['to pay','দিতে হবে'],getsback:['gets back','ফেরত পাবে'],food:['Food, {0} meals','খাবার, {0} মিল'],didbazar:['Bazar already bought','নিজে বাজার করেছে'],copymsg:['Copy message for the group','গ্রুপে পাঠানোর মেসেজ কপি করুন'],
 full:['Full table, like the Excel sheet','পুরো টেবিল, Excel এর মতো'],meals:['Meals','মিল'],bazarcost:['Bazar cost','বাজার খরচ'],mealcost:['Meal cost','মিল খরচ'],gain:['Gain or loss','লাভ বা ক্ষতি'],billtot:['Bill total','মোট বিল'],
 formula:['Cost per meal = bazar {0} ÷ {1} meals = {2}. Taka in the table is rounded.','প্রতি মিলের খরচ = বাজার {0} ÷ {1} মিল = {2}। টেবিলে টাকা পূর্ণ সংখ্যায় দেখানো।'],note:['Note for this month','এই মাসের নোট'],noteph:['Meter reading, units, or anything else','মিটার রিডিং, ইউনিট বা অন্য কিছু'],
@@ -323,13 +323,25 @@ async function pdfBytes(){
   const note=String(M.note||'').trim(),lines=[];
   if(note){g.font=`400 21px ${F}`;for(const para of note.split('\n')){let l='';for(const w of para.split(/\s+/)){if(l&&g.measureText(l+' '+w).width>CW-48){lines.push(l);l=w}else l=l?l+' '+w:w}lines.push(l)}
     if(lines.length>4){lines.length=4;lines[3]+=' …'}}
-  const top=480,bottom=H-130-(lines.length?lines.length*30+86:0),rh=Math.min(58,(bottom-top)/(rows.length+2.3)),fs=Math.min(23,rh*.46);
+  // every 'paid early or owed' entry, with its reason wrapped to fit
+  const adj=[],RX=X+CW*.34,RW=R-24-RX;g.font=`400 21px ${F}`;
+  for(const [,a] of live(M.adj)){const ls=[];let l='';const why=String(a.note||'').trim();
+    for(let w of (why==='Excel formula theke'?T('fromexcel'):why||T('noreason')).split(/\s+/)){
+      while(g.measureText(w).width>RW){let n=w.length;while(n>1&&g.measureText(w.slice(0,n)).width>RW)n--;if(l){ls.push(l);l=''}ls.push(w.slice(0,n));w=w.slice(n)}
+      if(l&&g.measureText(l+' '+w).width>RW){ls.push(l);l=w}else l=l?l+' '+w:w}
+    if(l)ls.push(l);adj.push({a,ls})}
+  const adjLines=adj.reduce((n,x)=>n+x.ls.length,0),noteH=lines.length?lines.length*30+86:0;
+  const ah=adj.length?Math.min(32,(H-130-480-noteH-90-(rows.length+2.3)*30)/adjLines):0,adjH=adj.length?adjLines*ah+90:0;
+  const top=480,bottom=H-130-noteH-adjH,rh=Math.min(58,(bottom-top)/(rows.length+2.3)),fs=Math.min(23,rh*.46);
   const col=i=>X+CW*.30+(CW*.70-18)*(i+1)/5,base=rh/2+fs*.34;let y=top;
   P.forEach(([p],i)=>tx(nm(p),col(i),y+base,fs,700,INK,'right',CW*.13));tx(T('total'),col(4),y+base,fs,700,INK,'right');y+=rh;box(X,y-2,CW,2,INK);
   const line=(l,o,f,k)=>{const wt=k==='t'||k==='f'?700:400,s=k==='f'?fs*1.12:fs;tx(l,X+18,y+base,s,wt,INK,'left',CW*.30);
     P.forEach(([p],i)=>tx(f(o[p]),col(i),y+base,s,k==='g'?600:wt,k==='g'?(r.gain[p]<-.5?'#b3261e':'#1f6b3a'):INK,'right'));tx(f(sum(o)),col(4),y+base,s,wt,INK,'right')};
   for(const [l,o,f,k] of rows){if(k==='t')box(X,y,CW,rh,LAV);line(l,o,f,k);y+=rh;box(X,y-1,CW,1,LINE)}
   const fh=rh*1.2;box(X,y+6,CW,fh,HI,10);y+=6+(fh-rh)/2;line(T('finrow'),r.fin,z,'f');y+=rh+(fh-rh)/2+34;
+  if(adj.length){const h=adjLines*ah+62,z=Math.min(21,ah*.68);box(X,y,CW,h,LAV,12);tx(T('adjt'),X+24,y+36,21,700,INK);let k=y+48;
+    for(const {a,ls} of adj){const b=k+ah*.68,n=num(a.amt);tx(nm(a.p),X+24,b,z,600,INK,'left',CW*.13);tx(`${n<0?'+':'−'}৳${f2(Math.abs(n))}`,X+CW*.30,b,z,700,n<0?'#b3261e':'#1f6b3a','right',CW*.15);
+      ls.forEach((l,i)=>tx(l,RX,b+i*ah,z,400,INK,'left',RW));k+=ls.length*ah}y+=h+20}
   if(lines.length){box(X,y,CW,lines.length*30+52,LAV,12);tx(T('note'),X+24,y+34,20,600,MUT);lines.forEach((l,i)=>tx(l,X+24,y+66+i*30,21,400,INK,'left',CW-48));}
   tx(T('formula',tk(r.B),f2(r.T),'৳'+f2(r.rate)),X,H-60,19,400,MUT,'left',CW);
   const bin=atob(c.toDataURL('image/jpeg',.93).split(',')[1]),img=Uint8Array.from(bin,ch=>ch.charCodeAt(0)),enc=new TextEncoder(),parts=[],off=[];let len=0;
