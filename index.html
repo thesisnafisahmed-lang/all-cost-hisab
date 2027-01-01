@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gear &amp; Circuit House hisab</title>
+<meta name="description" content="Monthly meal, bazar, rent and bill accounts for a shared flat.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#12312f;--mut:#56706d;--line:#d7e3e1;--soft:#f3f8f7;--band:#dcebe8;--card:#fff;--hi:#f7e2a0;--btn:#0f4f4b;--btnink:#fff;--bad:#b3261e;--good:#1f6b3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Anek Bangla","Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1040px;margin:auto;padding-inline:max(16px,3vw)}
+h1,h2,h3,p{margin:0}h2{font-size:24px;line-height:1.15}h3{font-size:18px}
+button,input,select,textarea{font:inherit;color:inherit;min-height:44px;border-radius:8px}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);padding:6px 10px}
+button{border:1px solid var(--line);background:none;padding:6px 14px;cursor:pointer;font-weight:600}
+button.p{background:var(--btn);color:var(--btnink);border-color:transparent}
+:focus-visible{outline:3px solid #c79a2b;outline-offset:2px}
+fieldset{border:0;padding:0;margin:0}:disabled{cursor:default;opacity:.75}
+.num{text-align:right;font-variant-numeric:tabular-nums}.mut{color:var(--mut)}.bad{color:var(--bad)}.good{color:var(--good)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.four label{display:block;font-weight:500}.four .num{padding-inline:6px}
+section{padding-block:22px;border-bottom:1px solid var(--line)}section>*+*{margin-top:14px}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+footer{padding-block:22px 32px}.foot{display:flex;flex-wrap:wrap;gap:10px;margin-block:12px}.foot button[hidden]{display:none}
+.warn{background:var(--hi);border-radius:8px;padding:10px 14px}
+.login{position:fixed;inset:0;background:var(--band);display:grid;place-items:center;padding:16px;z-index:9}
+.login-card{background:var(--card);border-radius:14px;padding:26px;width:min(380px,100%);display:grid;gap:14px}
+</style>
+<script src="config.js"></script>
+<script src="storage.js"></script>
+</head>
+<body>
+<style>
+header{background:var(--band);padding-block:20px 0}
+header h1{font-size:clamp(25px,5vw,36px);line-height:1.1;font-weight:700}
+header button{border-color:#a9c9c4}
+.mon{display:flex;align-items:center;gap:6px}.mon b{min-width:9.2em;text-align:center;font-size:18px}
+.due{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.due div{background:var(--card);border-radius:12px;padding:12px 14px}.due b,.hi{background:var(--hi);color:#12312f;border-radius:6px;padding:.08em .22em 0;margin-left:-.1em;width:fit-content;max-width:100%}
+.due b{display:block;font-size:clamp(20px,3.6vw,34px);line-height:1.1;font-variant-numeric:tabular-nums}
+.due small{display:block;color:var(--mut);font-size:13px;line-height:1.3}
+.facts{display:flex;flex-wrap:wrap;gap:4px 24px;padding-block:12px;color:var(--mut)}.facts b{color:var(--ink)}
+nav{display:flex;gap:4px}nav button{border:0;border-radius:8px 8px 0 0;flex:1;max-width:150px;padding-inline:6px}
+nav [aria-selected=true]{background:var(--bg);color:var(--ink)}
+header h1{flex:1 1 auto}#dueh{margin-top:14px;color:var(--mut)}.due{margin-top:6px}#lang{background:var(--btn);color:var(--btnink);border:0}
+@media(max-width:620px){.due{display:grid}.due{gap:6px}.due div{padding:8px 6px;font-size:14px}.due b{font-size:clamp(15px,4.3vw,22px)}header h1{font-size:22px}header{padding-top:12px}}
+@media(max-width:780px){.mon{order:3;width:100%;justify-content:space-between}}
+#msg{padding:12px 0;font-weight:500}#msg:empty{display:none}
+</style>
+<header><div class="w">
+  <div class="row"><h1>Gear &amp; Circuit House</h1>
+    <div class="mon"><button id="pm" data-act="prev" aria-label="Previous month">‹</button><b id="mname"></b><button id="nm" data-act="next" aria-label="Next month">›</button></div><button id="lang" data-act="lang" lang="bn">বাংলা</button></div>
+  <p id="dueh">Each person pays this month</p>
+  <div class="due" id="due"></div>
+  <div class="facts" id="facts"></div>
+  <nav role="tablist" id="tabs"></nav>
+</div></header>
+<style>
+.step{text-align:center;background:var(--soft);border-radius:10px;padding:12px 8px}
+.step div{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;margin-top:6px}
+.step input{text-align:center;font-size:24px;font-weight:700;padding:0;border:0;background:none}
+.step button{padding:0;font-size:22px;background:var(--bg)}
+.dayn{display:flex;justify-content:space-between;align-items:center;gap:8px}.dayn button{width:52px;font-size:22px}.mid{text-align:center}.full{width:100%}
+@media(max-width:620px){.steps{grid-template-columns:1fr}.step{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 14px;font-size:18px}.step div{margin:0;grid-template-columns:54px 56px 54px}.step button{min-height:50px}}
+details{border:1px solid var(--line);border-radius:10px;padding-inline:14px}details[open]{padding-bottom:14px}.bill details{border:0;padding:0}.bill summary{color:var(--mut);font-weight:500}details .mut{margin-bottom:10px}
+.ppl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:620px){.ppl{grid-template-columns:1fr}}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.per{background:var(--soft);border-radius:10px;padding:14px}.big{font-size:24px}.big small{font-size:14px;font-weight:500}dl{margin:8px 0 0}dl div{display:flex;justify-content:space-between;gap:10px}dt{color:var(--mut)}dd{margin:0;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;font-weight:400}
+th:first-child,td:first-child{text-align:left}thead th,tfoot td,tr.t td,tr.t th{font-weight:700}
+.grid td{padding:2px 3px}.grid th{padding-inline:3px}.grid input{text-align:center;padding:2px;min-height:40px}.grid thead th:not(:first-child),.grid tfoot td:not(:first-child),.grid td:not(:first-child){text-align:center}
+.now{background:var(--soft)}.now th{font-weight:700}
+.bf{display:grid;grid-template-columns:1fr 1fr 1fr 2fr auto;gap:10px;align-items:end}
+.bi{display:grid;grid-template-columns:4.6em 5.5em 7em minmax(0,1fr) auto;gap:8px;align-items:center;padding-block:6px;border-bottom:1px solid var(--line)}
+.ai{grid-template-columns:5.5em 7em minmax(0,1fr) auto}
+@media(max-width:620px){details{padding-inline:10px}.bf{grid-template-columns:1fr 1fr}.bf .wide{grid-column:1/-1}.bi{grid-template-columns:3.4em 1fr 6.5em auto}.bi .nt{grid-column:1/-1;grid-row:2}.ai{grid-template-columns:1fr 6.5em auto}}
+.bill{background:var(--soft);border-radius:10px;padding:14px}
+.bill .top{display:grid;grid-template-columns:minmax(0,1fr) 8em;gap:10px;align-items:center;margin-bottom:6px}
+.bill .ck{display:flex;gap:8px;align-items:center;margin-top:6px;min-height:44px}.ck input{width:20px;min-height:20px;accent-color:#0f4f4b}
+.bill output{display:block;font-weight:700;font-size:18px;line-height:44px}
+tr.fin th,tr.fin td{background:var(--hi);color:#12312f;font-weight:700;font-size:1.1em;padding-block:12px;border:0}
+.scroll{overflow-x:auto}
+@media(max-width:620px){table{font-size:14px}.sum{font-size:13px}.scroll{margin-inline:-10px}.sum th,.sum td{padding-inline:1px}.sum tr>:first-child{padding-left:4px;overflow-wrap:anywhere}.sum tr>:last-child{padding-right:4px}.sum thead th,.sum tr.t>*{font-weight:600;letter-spacing:-.02em}.sum tr.fin>*{font-size:13px}}
+summary{cursor:pointer;min-height:44px;line-height:44px;font-weight:600}
+#toast{position:fixed;inset:auto 16px 16px;margin:auto;max-width:440px;background:#12312f;color:#fff;border-radius:10px;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid #3f7a75}
+#toast[hidden]{display:none}#toast button{color:#f7e2a0;border:0}
+</style>
+<main class="w"><p id="msg" role="status">Loading…</p><fieldset id="fs"><div id="view"></div></fieldset></main>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const P=[['zahid','Zahid'],['nafis','Nafis'],['mahady','Mahady'],['tashrik','Tashrik']],NM=Object.fromEntries(P);
+const MN='January February March April May June July August September October November December'.split(' ');
+const TABS=['meal','bazar','bill','hisab'];
+/* ---- two languages: [English, Bangla] ---- */
+const BNM={zahid:'জাহিদ',nafis:'নাফিস',mahady:'মাহাদী',tashrik:'তাশরিক'};
+const BILLS={'House rent':'বাসা ভাড়া','Utilities and bill':'ইউটিলিটি ও বিল','Extra cost':'অতিরিক্ত খরচ','Electricity bill':'বিদ্যুৎ বিল','Gas bill':'গ্যাস বিল','New bill':'নতুন বিল'};
+const W={
+t_meal:['Meals','মিল'],t_bazar:['Bazar','বাজার'],t_bill:['Bills','বিল'],t_hisab:['Result','হিসাব'],
+duehead:['Each person pays this month','এই মাসে কে কত দিবে'],back:['gets back','ফেরত পাবে'],permeal:['Cost per meal','প্রতি মিলের খরচ'],totmeal:['Total meals','মোট মিল'],
+prevm:['Previous month','আগের মাস'],nextm:['Next month','পরের মাস'],prevday:['Previous day','আগের দিন'],nextday:['Next day','পরের দিন'],today:['Today','আজ'],
+mealhelp:['Tap + for each meal. It saves by itself.','প্রতিটি মিলের জন্য + চাপুন। নিজে নিজেই সেভ হবে।'],same:['Same as the day before','আগের দিনের মতো বসান'],
+whole:['See the whole month','পুরো মাসের তালিকা দেখুন'],miss:['{0} days empty','{0} দিন খালি'],date:['Date','তারিখ'],total:['Total','মোট'],pen:['Penalty meals','জরিমানা মিল'],
+onlytot:['Enter only the month total','শুধু মাসের মোট লিখুন'],onlymeal:['Use this if you did not enter meals day by day. It is added to the daily meals, so do not enter the same meal twice.','প্রতিদিনের মিল না লিখলে এখানে লিখুন। এটা প্রতিদিনের মিলের সাথে যোগ হয়, তাই একই মিল দুইবার লিখবেন না।'],
+onlybazar:['This is added to the bazar list above, so do not enter the same bazar twice.','এটা উপরের বাজারের তালিকার সাথে যোগ হয়, তাই একই বাজার দুইবার লিখবেন না।'],
+addbazar:['Add bazar','বাজার যোগ করুন'],who:['Who bought?','কে বাজার করেছে?'],amt:['Amount (taka)','কত টাকা'],what:['What? (optional)','কী কিনেছে? (না লিখলেও হবে)'],add:['Add','যোগ করুন'],
+bazarlist:['Bazar this month','এই মাসের বাজার'],del:['Delete','মুছুন'],nobazar:['No bazar added yet this month.','এই মাসে এখনো কোনো বাজার লেখা হয়নি।'],bazaronlytot:['Only the month total is entered for this month.','এই মাসে শুধু মোট বাজার লেখা আছে।'],
+bills:['Rent and bills','ভাড়া ও বিল'],nobill:['No bills entered for this month yet.','এই মাসের বিল এখনো লেখা হয়নি।'],copyb:['Copy bills from {0}','{0} এর বিল কপি করুন'],blank:['Start with an empty list','খালি তালিকা দিয়ে শুরু করুন'],
+each:['{0} each','প্রত্যেকে {0}'],change:['Edit this bill','এই বিল বদলান'],billname:['Bill name','বিলের নাম'],equal:['Split equally between everyone','সবার মধ্যে সমান ভাগ'],delbill:['Delete bill','বিল মুছুন'],newbill:['New bill','নতুন বিল'],
+adjt:['Paid early or owed','আগে দেওয়া বা পাওনা'],adjhelp:['If someone already paid some money, or owes extra, add it here.','কেউ আগে টাকা দিয়ে থাকলে, বা তার কাছে বাড়তি পাওনা থাকলে এখানে লিখুন।'],whose:['Who?','কার?'],effect:['What changes?','কী হবে?'],less:['Pays less (−)','কম দিবে (−)'],more:['Pays more (+)','বেশি দিবে (+)'],why:['Why?','কেন?'],fromexcel:['From the Excel formula','Excel এর সূত্র থেকে'],
+resof:['{0} result','{0} এর হিসাব'],pdf:['Download PDF','PDF ডাউনলোড করুন'],m_pdf:['PDF saved.','PDF সেভ হয়েছে।'],m_nopdf:['Could not make the PDF. Try again.','PDF তৈরি করা যায়নি। আবার চেষ্টা করুন।'],m_pdfhost:['This app cannot save files. Open the page in a browser.','এই অ্যাপে ফাইল সেভ হয় না। ব্রাউজারে পেজটি খুলুন।'],finrow:['To pay','দিতে হবে'],pays:['to pay','দিতে হবে'],getsback:['gets back','ফেরত পাবে'],food:['Food, {0} meals','খাবার, {0} মিল'],didbazar:['Bazar already bought','নিজে বাজার করেছে'],copymsg:['Copy message for the group','গ্রুপে পাঠানোর মেসেজ কপি করুন'],
+full:['Full table, like the Excel sheet','পুরো টেবিল, Excel এর মতো'],meals:['Meals','মিল'],bazarcost:['Bazar cost','বাজার খরচ'],mealcost:['Meal cost','মিল খরচ'],gain:['Gain or loss','লাভ বা ক্ষতি'],billtot:['Bill total','মোট বিল'],
+formula:['Cost per meal = bazar {0} ÷ {1} meals = {2}. Taka in the table is rounded.','প্রতি মিলের খরচ = বাজার {0} ÷ {1} মিল = {2}। টেবিলে টাকা পূর্ণ সংখ্যায় দেখানো।'],note:['Note for this month','এই মাসের নোট'],noteph:['Meter reading, units, or anything else','মিটার রিডিং, ইউনিট বা অন্য কিছু'],
+undo:['Undo','ফিরিয়ে আনুন'],e_perm:['Not saved: you do not have permission to edit.','সেভ হয়নি: আপনার লেখার অনুমতি নেই।'],e_full:['Not saved: storage is full.','সেভ হয়নি: জায়গা শেষ।'],e_net:['Not saved. Check your internet and try again.','সেভ হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।'],
+m_noprev:['No meals were entered for the day before.','আগের দিনের মিল লেখা নেই।'],m_bdel:['Bazar deleted.','বাজার মোছা হয়েছে।'],m_billdel:['Bill deleted.','বিল মোছা হয়েছে।'],m_adel:['Deleted.','মোছা হয়েছে।'],m_copyb:['Copied. Now change the bills that are different.','কপি হয়েছে। যে বিল বদলেছে সেটা ঠিক করে নিন।'],m_copied:['Copied. Paste it in your group.','কপি হয়েছে। গ্রুপে পেস্ট করুন।'],m_nocopy:['Could not copy.','কপি করা যায়নি।'],m_num:['Enter a valid number.','ঠিক সংখ্যা লিখুন।'],m_badd:['Bazar added.','বাজার যোগ হয়েছে।'],m_aadd:['Added.','যোগ হয়েছে।'],
+loading:['Loading…','লোড হচ্ছে…'],dead:['Cannot reach the saved data. Please open the page again.','ডেটা পাওয়া যাচ্ছে না। পেজটি আবার খুলুন।'],slow:['Loading is taking long. Check your internet.','লোড হতে দেরি হচ্ছে। ইন্টারনেট দেখুন।'],signin:['Could not open the database. Check your internet and the settings in config.js.','ডেটাবেস খোলা যায়নি। ইন্টারনেট ও config.js এর সেটিং দেখুন।'],ro:['You can only view. Ask the owner for Editor access to make changes.','আপনি শুধু দেখতে পারবেন। লিখতে হলে মালিকের কাছ থেকে Editor access নিন।'],
+g_line:['{0}: {1} meals, bazar {2}, bills {3}','{0}: {1} মিল, বাজার {2}, বিল {3}'],g_adj:[', adjustment {0}',', সমন্বয় {0}'],g_top:['Total meals: {0} | Bazar: {1} | Per meal: {2}','মোট মিল: {0} | বাজার: {1} | প্রতি মিল: {2}']};
+let lang='en';try{if(localStorage.getItem('lang')==='bn')lang='bn'}catch{}
+const T=(k,...a)=>W[k][lang==='bn'?1:0].replace(/\{(\d)\}/g,(_,i)=>a[i]);
+const dg=s=>lang==='bn'?String(s).replace(/\d/g,c=>'০১২৩৪৫৬৭৮৯'[c]):String(s);
+const nm=p=>lang==='bn'&&BNM[p]||NM[p]||p;
+const bn=n=>lang==='bn'&&BILLS[n]||n||'Bill';
+const unbn=n=>Object.keys(BILLS).find(k=>BILLS[k]===n)||n;
+const MNB='জানুয়ারি ফেব্রুয়ারি মার্চ এপ্রিল মে জুন জুলাই আগস্ট সেপ্টেম্বর অক্টোবর নভেম্বর ডিসেম্বর'.split(' ');
+const MNS=()=>lang==='bn'?MNB:MN;
+const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
+const tk=n=>{const r=Math.round(n)||0;return dg((r<0?'−':'')+'৳'+Math.abs(r).toLocaleString('en-IN'))};
+const f2=n=>dg(n.toLocaleString('en-IN',{maximumFractionDigits:2}));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const mname=m=>MNS()[+m.slice(5)-1]+' '+dg(m.slice(0,4));
+const shift=(m,k)=>{const d=new Date(+m.slice(0,4),+m.slice(5)-1+k,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)};
+const days=m=>new Date(+m.slice(0,4),+m.slice(5),0).getDate();
+const wd=d=>(lang==='bn'?['রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র','শনি']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'])[new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8)).getDay()];
+const sum=o=>P.reduce((a,[p])=>a+num(o?.[p]),0);
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+let db=null,month=today().slice(0,7),tab='meal',day=today(),months={},meals={},bazar=[],local={},timers={},unsub=[],ready={},dead=false,slow=0;
+const loaded=()=>ready.months&&ready.meals&&ready.bazar;
+
+/* ---- calculation: same as the Excel sheet ---- */
+const live=o=>Object.entries(o||{}).filter(([,b])=>b&&!b.off).sort((a,b)=>num(a[1].o)-num(b[1].o));
+const mealOf=(d,p)=>{const k=d+'_'+p;return k in local?local[k]:meals[k]??null};
+function calc(){
+  const M=months[month]||{},r={meal:{},pen:{},tot:{},baz:{},cost:{},gain:{},bill:{},adj:{},fin:{}};
+  for(const [p] of P){
+    let n=num(M.baseMeals?.[p]);
+    for(let i=1;i<=days(month);i++)n+=num(mealOf(month+'-'+pad(i),p));
+    r.meal[p]=n;r.pen[p]=num(M.pen?.[p]);r.tot[p]=n+r.pen[p];
+    r.baz[p]=num(M.baseBazar?.[p])+bazar.filter(b=>b.p===p).reduce((a,b)=>a+num(b.amt),0);
+    r.bill[p]=live(M.bills).reduce((a,[,b])=>a+num(b.a?.[p]),0);
+    r.adj[p]=live(M.adj).filter(([,b])=>b.p===p).reduce((a,[,b])=>a+num(b.amt),0);
+  }
+  r.T=sum(r.tot);r.B=sum(r.baz);r.rate=r.T?r.B/r.T:0;
+  for(const [p] of P){r.cost[p]=r.rate*r.tot[p];r.gain[p]=r.baz[p]-r.cost[p];r.fin[p]=r.bill[p]-r.gain[p]-r.adj[p]}
+  return r;
+}
+
+/* ---- saving ---- */
+let chain=Promise.resolve(),undo=null,tt=0;
+function toast(t,fn){undo=fn||null;const e=$('toast');e.textContent=t;if(fn){const b=document.createElement('button');b.textContent=T('undo');b.dataset.act='undo';e.append(b)}e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,fn?8000:4000)}
+function save(job){
+  const p=chain.then(async()=>{if(!db||dead)throw{code:'unavailable'};
+    try{await job()}catch(e){if(e?.code!=='unavailable')throw e;await new Promise(r=>setTimeout(r,700+Math.random()*600));await job()}});
+  chain=p.catch(()=>{});
+  return p.catch(e=>{toast(e?.code==='invalid_argument'?T('e_perm'):e?.code==='quota_exceeded'?T('e_full'):T('e_net'));
+    document.querySelectorAll('#view input[data-ch]').forEach(i=>{if(i.type!=='checkbox')i.value=i.defaultValue;else i.checked=i.defaultChecked});render();throw e});
+}
+const quiet=p=>p.catch(()=>{});
+const patch=(data,m=month)=>save(()=>{const r=db.doc('m/'+m);return months[m]?r.update(data):r.set(data)});
+const mref=k=>db.doc('m/'+k.slice(0,7)+'/meals/'+k);
+function flush(k){clearTimeout(timers[k]);delete timers[k];const n=local[k];
+  quiet(save(()=>n===null?mref(k).delete():mref(k).set({n})).finally(()=>{if(local[k]===n&&!timers[k]){if(k.startsWith(month)){if(n===null)delete meals[k];}delete local[k];render()}}))}
+function setMeal(d,p,n){const k=d+'_'+p;if(n!==null)n=Math.max(0,Math.round(n*100)/100);local[k]=n;clearTimeout(timers[k]);timers[k]=setTimeout(flush,500,k);render()}
+const flushAll=()=>Object.keys(timers).forEach(flush);
+addEventListener('pagehide',flushAll);document.addEventListener('visibilitychange',()=>document.hidden&&flushAll());
+
+/* ---- views ---- */
+const inp=(id,v,ch,lab,x='')=>`<input id="${esc(id)}" type="number" inputmode="decimal" step="any" class="num" value="${v===null||v===undefined?'':esc(v)}" data-ch="${esc(ch)}" aria-label="${esc(lab)}" ${x}>`;
+const four=(o,ch,lab)=>`<div class="four">${P.map(([p])=>`<label>${nm(p)}${inp(ch+'-'+p,o?.[p]??null,ch+'|'+p,lab+' '+nm(p))}</label>`).join('')}</div>`;
+const V={
+meal(r,M){
+  const N=days(month),t=today(),has=sum(M.baseMeals)>0;let miss=0,rows='';
+  for(let i=1;i<=N;i++){const d=month+'-'+pad(i),v=P.map(([p])=>mealOf(d,p)),any=v.some(x=>x!==null);if(d<=t&&!any)miss++;
+    rows+=`<tr class="${d===t?'now':''}"><th scope="row">${dg(i)} <span class="mut">${wd(d)}</span></th>${P.map(([p],j)=>`<td>${inp('g-'+d+'-'+p,v[j],'meal|'+d+'|'+p,nm(p)+' '+d,'min="0"')}</td>`).join('')}<td>${any?f2(v.reduce((a,x)=>a+num(x),0)):''}</td></tr>`}
+  const i=+day.slice(8);
+  return `<section><div class="dayn"><button data-act="day|-1" aria-label="${T('prevday')}" ${i<2?'disabled':''}>‹</button><h2>${day===t?T('today')+', ':''}${dg(i)} ${MNS()[+month.slice(5)-1]}</h2><button data-act="day|1" aria-label="${T('nextday')}" ${i>=N?'disabled':''}>›</button></div>
+  <p class="mut mid">${T('mealhelp')}</p>
+  <div class="four steps">${P.map(([p])=>`<div class="step"><b>${nm(p)}</b><div><button data-act="inc|${p}|-1" aria-label="${nm(p)} −1">−</button>${inp('s-'+p,mealOf(day,p),'day|'+p,nm(p),'min="0" placeholder="–"')}<button data-act="inc|${p}|1" aria-label="${nm(p)} +1">+</button></div></div>`).join('')}</div>
+  ${i>1?`<button class="full" data-act="same">${T('same')}</button>`:''}</section>
+  <section><details><summary>${T('whole')}${miss&&!has?` <span class="bad">(${T('miss',dg(miss))})</span>`:''}</summary>
+  <table class="grid"><thead><tr><th>${T('date')}</th>${P.map(([p])=>`<th>${nm(p)}</th>`).join('')}<th>${T('total')}</th></tr></thead><tbody>${rows}</tbody></table></details>
+  <details><summary>${T('pen')}</summary>${four(M.pen,'pen',T('pen'))}</details>
+  <details ${has?'open':''}><summary>${T('onlytot')}</summary><p class="mut">${T('onlymeal')}</p>${four(M.baseMeals,'baseMeals',T('totmeal'))}</details></section>`},
+bazar(r,M){
+  const t=today(),def=t.startsWith(month)?t:month+'-01',L=[...bazar].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:a.id<b.id?1:-1),has=sum(M.baseBazar)>0;
+  return `<section><h2>${T('addbazar')}</h2><form class="bf" id="bform"><label>${T('who')}<select id="b-p">${P.map(([p])=>`<option value="${p}">${nm(p)}</option>`).join('')}</select></label>
+  <label>${T('amt')}<input id="b-amt" type="number" inputmode="decimal" step="any" min="0.01" required class="num"></label>
+  <label>${T('date')}<input id="b-date" type="date" required value="${def}" min="${month}-01" max="${month}-${days(month)}"></label><label>${T('what')}<input id="b-note" maxlength="120"></label><button class="p wide">${T('add')}</button></form></section>
+  <section><div class="row"><h2>${T('bazarlist')}</h2><b>${T('total')} ${tk(r.B)}</b></div><div class="four">${P.map(([p])=>`<div>${nm(p)}<br><b>${tk(r.baz[p])}</b></div>`).join('')}</div>
+  <div>${L.map(b=>`<div class="bi" data-key="${esc(b.id)}"><span>${dg(num(String(b.date).slice(8)))} ${lang==='bn'?MNS()[+month.slice(5)-1]:MN[+month.slice(5)-1].slice(0,3)}</span><span>${esc(nm(b.p))}</span>${inp('ba-'+b.id,b.amt,'bamt|'+b.id,T('amt'))}<span class="nt mut">${esc(b.note)}</span><button data-act="bdel|${esc(b.id)}">${T('del')}</button></div>`).join('')||`<p class="mut">${T(has?'bazaronlytot':'nobazar')}</p>`}</div>
+  <details ${has?'open':''}><summary>${T('onlytot')}</summary><p class="mut">${T('onlybazar')}</p>${four(M.baseBazar,'baseBazar',T('total'))}</details></section>`},
+bill(r,M){
+  const B=live(M.bills),A=live(M.adj),src=Object.keys(months).filter(m=>m<month&&live(months[m].bills).length).sort().pop();
+  return `<section><div class="row"><h2>${T('bills')}</h2><b>${T('total')} ${tk(sum(r.bill))}</b></div>
+  ${B.length?'':`<p class="mut">${T('nobill')}</p>${src?`<button class="p" data-act="copyb|${src}">${T('copyb',mname(src))}</button>`:''} <button data-act="defb">${T('blank')}</button>`}
+  ${B.map(([k,b])=>`<div class="bill" data-key="${esc(k)}"><div class="top"><h3>${esc(bn(b.name))}</h3>${b.eq?inp('bt-'+k,sum(b.a),'btot|'+k,T('total')+' '+bn(b.name)):`<output class="num">${tk(sum(b.a))}</output>`}</div>
+  ${b.eq?`<p class="mut">${T('each','৳'+f2(sum(b.a)/P.length))}</p>`:`<div class="four">${P.map(([p])=>`<label>${nm(p)}${inp('bp-'+k+'-'+p,num(b.a?.[p]),'bp|'+k+'|'+p,bn(b.name)+' '+nm(p))}</label>`).join('')}</div>`}
+  <details><summary>${T('change')}</summary><label>${T('billname')}<input id="bn-${esc(k)}" maxlength="60" value="${esc(bn(b.name))}" data-ch="bname|${esc(k)}"></label>
+  <label class="ck"><input type="checkbox" id="be-${esc(k)}" data-ch="beq|${esc(k)}" ${b.eq?'checked':''}> ${T('equal')}</label><button data-act="billdel|${esc(k)}">${T('delbill')}</button></details></div>`).join('')}
+  <button class="full" data-act="billadd">+ ${T('newbill')}</button></section>
+  <section><details ${A.length?'open':''}><summary>${T('adjt')}</summary><p class="mut">${T('adjhelp')}</p>
+  <div>${A.map(([k,a])=>`<div class="bi ai" data-key="${esc(k)}"><span>${esc(nm(a.p))}</span><b class="num">${num(a.amt)<0?'+':'−'}৳${f2(Math.abs(num(a.amt)))}</b><span class="nt mut">${esc(a.note==='Excel formula theke'?T('fromexcel'):a.note)}</span><button data-act="adel|${esc(k)}">${T('del')}</button></div>`).join('')}</div>
+  <form class="bf" id="aform"><label>${T('whose')}<select id="a-p">${P.map(([p])=>`<option value="${p}">${nm(p)}</option>`).join('')}</select></label><label>${T('effect')}<select id="a-s"><option value="1">${T('less')}</option><option value="-1">${T('more')}</option></select></label><label>${T('amt')}<input id="a-amt" type="number" inputmode="decimal" step="any" min="0.01" required class="num"></label><label>${T('why')}<input id="a-note" maxlength="120"></label><button class="p wide">${T('add')}</button></form></details></section>`},
+hisab(r,M){
+  const R=(l,o,f,c='')=>`<tr class="${c}"><th scope="row">${esc(l)}</th>${P.map(([p])=>`<td class="${c==='g'?(r.gain[p]<-.5?'bad':'good'):''}">${f(o[p])}</td>`).join('')}<td>${f(sum(o))}</td></tr>`;
+  const n0=n=>f2(num(n)),z=n=>{const x=Math.round(num(n))||0;return dg((x<0?'−':'')+Math.abs(x).toLocaleString('en-IN'))};
+  const neg=Object.fromEntries(P.map(([p])=>[p,-r.adj[p]])),adj=P.some(([p])=>r.adj[p]);
+  return `<section><h2>${T('resof',mname(month))}</h2>
+  <div class="ppl">${P.map(([p])=>`<div class="per"><div class="row"><h3>${nm(p)}</h3><b class="big"><span class="hi">${tk(Math.abs(r.fin[p]))}</span> <small>${T(r.fin[p]<-.5?'getsback':'pays')}</small></b></div>
+  <dl><div><dt>${T('bills')}</dt><dd>${tk(r.bill[p])}</dd></div><div><dt>+ ${T('food',f2(r.tot[p]))}</dt><dd>${tk(r.cost[p])}</dd></div><div><dt>− ${T('didbazar')}</dt><dd>${tk(r.baz[p])}</dd></div>${r.adj[p]?`<div><dt>${r.adj[p]<0?'+':'−'} ${T('adjt')}</dt><dd>${tk(Math.abs(r.adj[p]))}</dd></div>`:''}</dl></div>`).join('')}</div>
+  <div class="acts">${dl?`<button class="p" data-act="pdf">${T('pdf')}</button>`:''}<button data-act="copy">${T('copymsg')}</button></div></section>
+  <section><details><summary>${T('full')}</summary><div class="scroll"><table class="sum"><thead><tr><th></th>${P.map(([p])=>`<th>${nm(p)}</th>`).join('')}<th>${T('total')}</th></tr></thead><tbody>
+  ${R(T('meals'),r.meal,n0)}${R(T('pen'),r.pen,n0)}${R(T('totmeal'),r.tot,n0,'t')}${R(T('bazarcost'),r.baz,z)}${R(T('mealcost'),r.cost,z)}${R(T('gain'),r.gain,z,'g')}
+  ${live(M.bills).map(([,b])=>R(bn(b.name),b.a||{},z)).join('')}${R(T('billtot'),r.bill,z,'t')}${adj?R(T('adjt'),neg,z):''}${R(T('finrow'),r.fin,z,'fin')}</tbody></table></div>
+  <p class="mut">${T('formula',tk(r.B),f2(r.T),'৳'+f2(r.rate))}</p></details>
+  <details ${M.note?'open':''}><summary>${T('note')}</summary><textarea id="note" rows="3" maxlength="2000" data-ch="note" aria-label="${T('note')}" placeholder="${T('noteph')}">${esc(M.note)}</textarea></details></section>`}
+};
+
+/* update the page in place so typing is never interrupted */
+function morph(a,b){
+  if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName||a.id!==b.id||a.dataset?.key!==b.dataset?.key){a.replaceWith(b.cloneNode(true));return}
+  if(a.nodeType===3){if(a.data!==b.data)a.data=b.data;return}
+  if(a.nodeType!==1)return;
+  if(a.nodeName==='TEXTAREA'){if(a.defaultValue!==b.defaultValue){const d=a===document.activeElement&&a.value!==a.defaultValue;const v=a.value;a.defaultValue=b.defaultValue;a.value=d?v:b.defaultValue}return}
+  const old=a.getAttribute('value'),nw=b.getAttribute('value'),typing=a===document.activeElement&&a.value!==(old??'');
+  const v=a.value;
+  for(const x of [...a.attributes])if(!b.hasAttribute(x.name)&&!(a.nodeName==='DETAILS'&&x.name==='open'))a.removeAttribute(x.name);
+  for(const x of b.attributes)if(a.getAttribute(x.name)!==x.value&&!(a.nodeName==='DETAILS'&&x.name==='open'))a.setAttribute(x.name,x.value);
+  if(a.nodeName==='INPUT'){if(a.type==='checkbox')a.checked=b.hasAttribute('checked');else if(old!==nw)a.value=typing?v:nw??''}
+  kids(a,b);
+}
+function kids(a,b){const A=[...a.childNodes],B=[...b.childNodes];B.forEach((n,i)=>A[i]?morph(A[i],n):a.append(n.cloneNode(true)));A.slice(B.length).forEach(n=>n.remove())}
+let shown='';
+function put(el,html){const t=document.createElement('template');t.innerHTML=html;kids(el,t.content)}
+function render(){
+  document.documentElement.lang=lang;$('mname').textContent=mname(month);$('lang').textContent=lang==='bn'?'English':'বাংলা';$('lang').lang=lang==='bn'?'en':'bn';
+  $('pm').ariaLabel=T('prevm');$('nm').ariaLabel=T('nextm');$('dueh').textContent=T('duehead');
+  put($('tabs'),TABS.map(k=>`<button role="tab" aria-selected="${k===tab}" data-act="tab|${k}">${T('t_'+k)}</button>`).join(''));
+  const ok=loaded(),r=calc(),M=months[month]||{};
+  put($('due'),P.map(([p])=>`<div>${nm(p)}<b>${ok?tk(Math.abs(r.fin[p])):'–'}</b>${ok&&r.fin[p]<-.5?`<small>${T('back')}</small>`:''}</div>`).join(''));
+  put($('facts'),ok?`<span>${T('permeal')} <b>${r.T?'৳'+f2(r.rate):'–'}</b></span><span>${T('totmeal')} <b>${f2(r.T)}</b></span>`:'');
+  if(!ok){$('view').textContent='';shown='';return}
+  const key=month+tab;if(shown!==key){$('view').textContent='';shown=key}
+  put($('view'),V[tab](r,M));
+}
+
+/* ---- actions ---- */
+function go(m){flushAll();month=m;const t=today();day=t.startsWith(m)?t:m+'-01';subscribe();render()}
+const addBill=(name,eq,a,o)=>({name,eq,o,a:a||Object.fromEntries(P.map(([p])=>[p,0]))});
+const split=t=>{const o={};let left=Math.round(t*100);P.forEach(([p],i)=>{const s=Math.round(left/(P.length-i));o[p]=s/100;left-=s});return o};
+function message(){const r=calc();return [`Gear & Circuit House - ${mname(month)}`,T('g_top',f2(r.T),tk(r.B),'৳'+f2(r.rate)),'',...P.map(([p])=>T('g_line',nm(p),f2(r.tot[p]),tk(r.baz[p]),tk(r.bill[p]))+(r.adj[p]?T('g_adj',tk(-r.adj[p])):'')+` => ${tk(Math.abs(r.fin[p]))} ${T(r.fin[p]<-.5?'getsback':'pays')}`),'',`${T('total')}: ${tk(sum(r.fin))}`].join('\n')}
+/* ---- PDF: one A4 page, drawn by the browser so Bangla letters join correctly ---- */
+async function pdfBytes(){
+  const r=calc(),M=months[month]||{},W=1240,H=1754,S=1.7,F='"Anek Bangla","Hind Siliguri","Noto Sans Bengali",sans-serif';
+  const INK='#12312f',MUT='#56706d',LINE='#d7e3e1',LAV='#e6f1ef',HI='#f7e2a0',X=80,R=W-80,CW=R-X;
+  try{await Promise.all([400,600,700].map(w=>document.fonts.load(w+' 20px "Anek Bangla"','Aআ৳')))}catch{}
+  const c=document.createElement('canvas');c.width=W*S;c.height=H*S;const g=c.getContext('2d');g.scale(S,S);
+  const tx=(t,x,y,sz,wt=400,col=INK,al='left',max)=>{g.textAlign=al;g.fillStyle=col;let z=sz;g.font=`${wt} ${z}px ${F}`;while(max&&z>11&&g.measureText(t).width>max)g.font=`${wt} ${--z}px ${F}`;g.fillText(t,x,y);return g.measureText(t).width};
+  const box=(x,y,w,h,col,rad=0)=>{g.fillStyle=col;g.beginPath();g.roundRect(x,y,w,h,rad);g.fill()};
+  const z=n=>{const x=Math.round(num(n))||0;return dg((x<0?'−':'')+Math.abs(x).toLocaleString('en-IN'))},q=n=>f2(num(n));
+  box(0,0,W,H,'#fff');box(0,0,W,210,LAV);box(0,206,W,4,'#a9c9c4');
+  tx('Gear & Circuit House',X,106,50,700);tx(T('resof',mname(month)),X,158,28,400,MUT);
+  tx(T('permeal'),R,86,22,400,MUT,'right');tx(r.T?'৳'+f2(r.rate):'–',R,132,42,700,INK,'right');tx(T('totmeal')+' '+f2(r.T),R,168,22,400,MUT,'right');
+  const gw=(CW-3*20)/4;
+  P.forEach(([p],i)=>{const x=X+i*(gw+20),y=250,f=r.fin[p];box(x,y,gw,186,LAV,16);tx(nm(p),x+22,y+46,26,600,INK,'left',gw-44);
+    g.font=`700 42px ${F}`;const a=tk(Math.abs(f)),w=Math.min(g.measureText(a).width,gw-52);box(x+14,y+68,w+18,58,HI,8);tx(a,x+23,y+112,42,700,INK,'left',gw-52);tx(T(f<-.5?'getsback':'pays'),x+22,y+160,20,400,MUT)});
+  const rows=[[T('meals'),r.meal,q],[T('pen'),r.pen,q],[T('totmeal'),r.tot,q,'t'],[T('bazarcost'),r.baz,z],[T('mealcost'),r.cost,z],[T('gain'),r.gain,z,'g'],
+    ...live(M.bills).map(([,b])=>[bn(b.name),b.a||{},z]),[T('billtot'),r.bill,z,'t']];
+  if(P.some(([p])=>r.adj[p]))rows.push([T('adjt'),Object.fromEntries(P.map(([p])=>[p,-r.adj[p]])),z]);
+  const note=String(M.note||'').trim(),lines=[];
+  if(note){g.font=`400 21px ${F}`;for(const para of note.split('\n')){let l='';for(const w of para.split(/\s+/)){if(l&&g.measureText(l+' '+w).width>CW-48){lines.push(l);l=w}else l=l?l+' '+w:w}lines.push(l)}
+    if(lines.length>4){lines.length=4;lines[3]+=' …'}}
+  const top=480,bottom=H-130-(lines.length?lines.length*30+86:0),rh=Math.min(58,(bottom-top)/(rows.length+2.3)),fs=Math.min(23,rh*.46);
+  const col=i=>X+CW*.30+(CW*.70-18)*(i+1)/5,base=rh/2+fs*.34;let y=top;
+  P.forEach(([p],i)=>tx(nm(p),col(i),y+base,fs,700,INK,'right',CW*.13));tx(T('total'),col(4),y+base,fs,700,INK,'right');y+=rh;box(X,y-2,CW,2,INK);
+  const line=(l,o,f,k)=>{const wt=k==='t'||k==='f'?700:400,s=k==='f'?fs*1.12:fs;tx(l,X+18,y+base,s,wt,INK,'left',CW*.30);
+    P.forEach(([p],i)=>tx(f(o[p]),col(i),y+base,s,k==='g'?600:wt,k==='g'?(r.gain[p]<-.5?'#b3261e':'#1f6b3a'):INK,'right'));tx(f(sum(o)),col(4),y+base,s,wt,INK,'right')};
+  for(const [l,o,f,k] of rows){if(k==='t')box(X,y,CW,rh,LAV);line(l,o,f,k);y+=rh;box(X,y-1,CW,1,LINE)}
+  const fh=rh*1.2;box(X,y+6,CW,fh,HI,10);y+=6+(fh-rh)/2;line(T('finrow'),r.fin,z,'f');y+=rh+(fh-rh)/2+34;
+  if(lines.length){box(X,y,CW,lines.length*30+52,LAV,12);tx(T('note'),X+24,y+34,20,600,MUT);lines.forEach((l,i)=>tx(l,X+24,y+66+i*30,21,400,INK,'left',CW-48));}
+  tx(T('formula',tk(r.B),f2(r.T),'৳'+f2(r.rate)),X,H-60,19,400,MUT,'left',CW);
+  const bin=atob(c.toDataURL('image/jpeg',.93).split(',')[1]),img=Uint8Array.from(bin,ch=>ch.charCodeAt(0)),enc=new TextEncoder(),parts=[],off=[];let len=0;
+  const put=d=>{const b=typeof d==='string'?enc.encode(d):d;parts.push(b);len+=b.length},obj=(n,d)=>{off[n]=len;put(n+' 0 obj\n'+d)};
+  const draw='q 595.28 0 0 841.89 0 0 cm /I Do Q';
+  put('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>\nendobj\n');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>\nendobj\n');
+  obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>\nendobj\n');
+  obj(4,`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.length}>>\nstream\n`);put(img);put('\nendstream\nendobj\n');
+  obj(5,`<</Length ${draw.length}>>\nstream\n${draw}\nendstream\nendobj\n`);const xr=len;
+  put('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(n=>String(off[n]).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);
+  return new Blob(parts,{type:'application/pdf'});
+}
+const ACT={
+  prev(){go(shift(month,-1))},next(){go(shift(month,1))},
+  tab(k){tab=k;render()},
+  lang(){lang=lang==='bn'?'en':'bn';try{localStorage.setItem('lang',lang)}catch{}$('toast').hidden=true;note();render()},
+  day(k){const i=+day.slice(8)+ +k;if(i>=1&&i<=days(month)){day=month+'-'+pad(i);render()}},
+  inc(p,k){setMeal(day,p,num(mealOf(day,p))+ +k)},
+  same(){const y=month+'-'+pad(+day.slice(8)-1);if(P.every(([p])=>mealOf(y,p)===null))return toast(T('m_noprev'));P.forEach(([p])=>setMeal(day,p,mealOf(y,p)))},
+  bdel(id){const b=bazar.find(x=>x.id===id),ref=db.doc('m/'+month+'/bazar/'+id);if(!b)return;const {id:_,...d}=b;quiet(save(()=>ref.delete()).then(()=>toast(T('m_bdel'),()=>quiet(save(()=>ref.set(d))))))},
+  billdel(k){const m=month;quiet(patch({bills:{[k]:{off:true}}},m).then(()=>toast(T('m_billdel'),()=>quiet(patch({bills:{[k]:{off:false}}},m)))))},
+  adel(k){const m=month;quiet(patch({adj:{[k]:{off:true}}},m).then(()=>toast(T('m_adel'),()=>quiet(patch({adj:{[k]:{off:false}}},m)))))},
+  billadd(){quiet(patch({bills:{[nid()]:addBill('New bill',true,null,Date.now())}}))},
+  defb(){quiet(patch({bills:{rent:{...addBill('House rent',false,null,1),off:false},util:{...addBill('Utilities and bill',true,null,2),off:false},extra:{...addBill('Extra cost',true,null,3),off:false},elec:{...addBill('Electricity bill',true,null,4),off:false},gas:{...addBill('Gas bill',true,null,5),off:false}}}))},
+  copyb(m){quiet(patch({bills:Object.fromEntries(live(months[m].bills).map(([k,b])=>[k,{...b,off:false}]))}).then(()=>toast(T('m_copyb'))))},
+  async pdf(){if(!dl||busy)return;busy=true;try{await dl.save({filename:`Gear and Circuit House ${MN[+month.slice(5)-1]} ${month.slice(0,4)}.pdf`,data:await pdfBytes()});toast(T('m_pdf'))}
+    catch(e){if(e?.code!=='declined')toast(T(e?.code==='host_unavailable'?'m_pdfhost':'m_nopdf'))}finally{busy=false}},
+  async copy(){const t=message();try{await navigator.clipboard.writeText(t);toast(T('m_copied'))}catch{toast(T('m_nocopy'))}},
+  undo(){const f=undo;$('toast').hidden=true;f?.()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const [k,...a]=b.dataset.act.split('|');ACT[k]?.(...a)});
+document.addEventListener('change',e=>{const el=e.target;if(!el.dataset.ch)return;const [k,a,b]=el.dataset.ch.split('|'),blank=el.value==='',n=num(el.value),M=months[month]||{};
+  if(el.type==='number'&&!el.validity.valid){toast(T('m_num'));el.value=el.defaultValue;return}
+  if(k==='meal')setMeal(a,b,blank?null:n);
+  else if(k==='day')setMeal(day,a,blank?null:n);
+  else if(k==='pen'||k==='baseMeals'||k==='baseBazar')quiet(patch({[k]:{[a]:n}}));
+  else if(k==='bamt'){const m=month;quiet(save(()=>db.doc('m/'+m+'/bazar/'+a).update({amt:n})))}
+  else if(k==='bname')quiet(patch({bills:{[a]:{name:unbn(el.value.trim())||'Bill'}}}));
+  else if(k==='btot')quiet(patch({bills:{[a]:{a:split(n)}}}));
+  else if(k==='bp')quiet(patch({bills:{[a]:{a:{[b]:n}}}}));
+  else if(k==='beq')quiet(patch({bills:{[a]:el.checked?{eq:true,a:split(sum(M.bills?.[a]?.a))}:{eq:false}}}));
+  else if(k==='note')quiet(patch({note:el.value}));
+});
+document.addEventListener('submit',e=>{e.preventDefault();const m=month;
+  if(e.target.id==='bform'){const d={date:$('b-date').value,p:$('b-p').value,amt:num($('b-amt').value),note:$('b-note').value.trim()};
+    const id=nid();quiet(save(()=>db.doc('m/'+m+'/bazar/'+id).set(d)).then(()=>{if($('b-amt')){$('b-amt').value='';$('b-note').value=''}toast(T('m_badd'))}))}
+  if(e.target.id==='aform'){const d={p:$('a-p').value,amt:num($('a-amt').value)*num($('a-s').value),note:$('a-note').value.trim(),o:Date.now()};
+    quiet(patch({adj:{[nid()]:d}},m).then(()=>{if($('a-amt')){$('a-amt').value='';$('a-note').value=''}toast(T('m_aadd'))}))}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.grid input')){const a=[...document.querySelectorAll('.grid input')];a[a.indexOf(e.target)+1]?.focus()}});
+document.addEventListener('focusin',e=>{if(e.target.type==='number')e.target.select()});
+
+/* ---- live data ---- */
+let dl=null,busy=false,ro=false,signin=false;
+function note(){$('msg').textContent=dead?T('dead'):slow?T('slow'):signin?T('signin'):loaded()?(ro?T('ro'):''):T('loading')}
+function wait(){clearTimeout(wait.t);slow=0;wait.t=setTimeout(()=>{slow=1;note()},10000)}
+function got(k,s){if(!s.metadata.fromCache)ready[k]=true;if(loaded()){clearTimeout(wait.t);slow=0}note();render()}
+const lost=()=>{dead=true;clearTimeout(wait.t);$('fs').disabled=true;note()};
+function subscribe(){
+  unsub.forEach(f=>f());unsub=[];meals={};bazar=[];ready.meals=ready.bazar=false;if(!db)return;wait();note();
+  const c='m/'+month;
+  unsub=[db.collection(c+'/meals').onSnapshot(s=>{meals=Object.fromEntries(s.docs.map(d=>[d.id,num(d.data().n)]));got('meals',s)},lost),
+    db.collection(c+'/bazar').onSnapshot(s=>{bazar=s.docs.map(d=>({...d.data(),id:d.id}));got('bazar',s)},lost)];
+}
+async function start(d){
+  if(d?.month){month=d.month;tab=d.tab;day=d.day}
+  note();render();
+  window.claude?.use('downloads').then(x=>{dl=x;if(x)render()},()=>{});
+  db=await window.claude?.use('db')??null;
+  if(!db){signin=true;note();return}
+  db.collection('m').onSnapshot(s=>{months=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));got('months',s);
+    if(d?.form){for(const [i,v] of d.form)if($(i))$(i).value=v;if(loaded())d.form=null}},lost);
+  subscribe();
+}
+start();
+}
+</script>
+</body>
+</html>
