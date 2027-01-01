@@ -69,7 +69,7 @@ header h1{flex:1 1 auto}#dueh{margin-top:14px;color:var(--mut)}.due{margin-top:6
 .step button{padding:0;font-size:22px;background:var(--bg)}
 .dayn{display:flex;justify-content:space-between;align-items:center;gap:8px}.dayn button{width:52px;font-size:22px}.mid{text-align:center}.full{width:100%}
 @media(max-width:620px){.steps{grid-template-columns:1fr}.step{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 14px;font-size:18px}.step div{margin:0;grid-template-columns:54px 56px 54px}.step button{min-height:50px}}
-@media(min-width:621px){.grid th:first-child{white-space:nowrap;padding-right:12px}}.ml.out{background:var(--hi);font-weight:600}.step .ml.out{font-size:17px;background:none;color:#7a5600}.outs{display:flex;gap:6px;justify-content:center;margin-top:8px}.step .outs button{font-size:15px;min-height:44px;flex:1;padding:0 6px;font-weight:500}.outs [aria-pressed=true],.dayoff[aria-pressed=true]{background:var(--hi)!important;border-color:#d9b650}
+@media(min-width:621px){.grid th:first-child{white-space:nowrap;padding-right:12px}}.ml.out{background:var(--hi);font-weight:600}.grid .ml.off{background:#fbd5d0;border-color:#eeb0a8;color:#8c1d14}.step .ml.out{font-size:17px;background:none;color:#7a5600}.step .ml.off{color:#a3261b}.outs{display:flex;gap:6px;justify-content:center;margin-top:8px}.step .outs button{font-size:15px;min-height:44px;flex:1;padding:0 6px;font-weight:500}.dayoff[aria-pressed=true]{background:#fbd5d0;border-color:#eeb0a8;color:#8c1d14}.outs [aria-pressed=true]{background:var(--hi)!important;border-color:#d9b650}
 .rule th,.rule td{padding-inline:4px}.rule .last>*{background:var(--hi);font-weight:700}
 @media(max-width:620px){.step{flex-wrap:wrap}.step .outs{width:100%;margin-top:8px}.step .outs button{min-height:44px}.grid input{font-size:16px}}
 details{border:1px solid var(--line);border-radius:10px;padding-inline:14px}details[open]{padding-bottom:14px}.bill details{border:0;padding:0}.bill summary{color:var(--mut);font-weight:500}details .mut{margin-bottom:10px}
@@ -206,7 +206,7 @@ addEventListener('pagehide',flushAll);document.addEventListener('visibilitychang
 
 /* ---- views ---- */
 const inp=(id,v,ch,lab,x='')=>`<input id="${esc(id)}" type="number" inputmode="decimal" step="any" class="num" value="${v===null||v===undefined?'':esc(v)}" data-ch="${esc(ch)}" aria-label="${esc(lab)}" ${x}>`;
-const minp=(id,v,ch,lab)=>`<input id="${id}" type="text" autocomplete="off" autocapitalize="none" maxlength="8" class="ml${isOut(v)?' out':''}" value="${v===null?'':esc(showMeal(v))}" data-ch="${ch}" aria-label="${esc(lab)}" placeholder="–">`;
+const minp=(id,v,ch,lab)=>`<input id="${id}" type="text" autocomplete="off" autocapitalize="none" maxlength="8" class="ml${isOut(v)?' out '+v:''}" value="${v===null?'':esc(showMeal(v))}" data-ch="${ch}" aria-label="${esc(lab)}" placeholder="–">`;
 const four=(o,ch,lab,x='')=>`<div class="four">${P.map(([p])=>`<label>${nm(p)}${inp(ch+'-'+p,o?.[p]??null,ch+'|'+p,lab+' '+nm(p),x)}</label>`).join('')}</div>`;
 const V={
 meal(r,M){
