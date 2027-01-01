@@ -2,7 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     // Only the shared house login can read or write. Everything else is refused.
-    match /m/{document=**} {
+    match /{document=**} {
       allow read, write: if request.auth != null
         && request.auth.token.email == 'house@example.com';
     }

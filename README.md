@@ -4,19 +4,13 @@ Basar meal, bazar, rent ar bill er hisab rakhar website. English ar Bangla duita
 
 Site: https://thesisnafisahmed-lang.github.io/all-cost-hisab/
 
-## Online database chalu kora (ekbar korlei hobe)
+## Online database
 
-`config.js` khali thakle data sudhu je phone ba computer e likhchen setatei thake. 4 jon eki hisab dekhte chaile Firebase (Google er free database) lagbe:
+Data Firebase project `gear-circuit-hisab` e thake (free Spark plan, Mumbai server). Setting `config.js` e boshano ache.
 
-1. https://console.firebase.google.com e giye **Create a project** chapun. Google Analytics lagbe na.
-2. **Authentication** > **Get started** > **Email/Password** on korun.
-3. **Authentication** > **Users** > **Add user**: email `house@example.com`, ar ekta lomba password din. Ei password tai 4 jon use korbe. Password repo te likhben na.
-4. **Firestore Database** > **Create database** > **Production mode**.
-5. Firestore er **Rules** tab e ei repo er `firestore.rules` file er puro lekha paste kore **Publish** chapun.
-6. **Project settings** > **Your apps** > web (`</>`) app add korun. `firebaseConfig` theke `apiKey`, `authDomain`, `projectId` ar `appId` niye `config.js` e boshan, tarpor commit korun.
-7. **Authentication** > **Settings** > **Authorized domains** e `thesisnafisahmed-lang.github.io` add korun.
-
-Tarpor site e password diye dhukun, ar niche **Restore from backup** chepe purono hisab er backup file ta din.
+- **Login:** 4 jon eki password use kore. User ta `house@example.com`, ar password sudhu Firebase e ache. Repo te password likhben na.
+- **Password bodlate:** Firebase console > Authentication > Users e user ta muche notun password diye abar add korun. Hisab muche jabe na.
+- **Ke dhukte parbe:** `firestore.rules` onujayi sudhu ei login. Notun account khola bondho kora ache.
 
 `apiKey` public thakle somossa nei. Data ke rokkha kore password ar `firestore.rules`.
 

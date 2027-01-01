@@ -4,9 +4,9 @@
 window.HISAB_CONFIG = {
   loginEmail: "house@example.com",
   firebase: {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    appId: ""
+    apiKey: "AIzaSyDfFkpgNkz5fQBJBlRXDqJZkkqB68DUl8U",
+    authDomain: "gear-circuit-hisab.firebaseapp.com",
+    projectId: "gear-circuit-hisab",
+    appId: "1:975041961731:web:7e929bf1bef359fd401336"
   }
 };
